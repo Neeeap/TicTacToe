@@ -1,0 +1,28 @@
+#main{
+    display: flex;
+    flex-direction: column;
+}
+p{
+    text-align: center;
+    font-size: 30px;
+}
+#markers{
+    display: flex;
+    justify-content: center;
+}
+.gameBoard{
+    display: flex;
+    flex-wrap: wrap;
+    width: 50vw;
+    aspect-ratio: 1;
+    margin:auto;
+}
+.block{
+    width: 16.5vw;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+    border: 2px solid black;
+}
+.block:hover{
+    cursor: pointer;
+}
