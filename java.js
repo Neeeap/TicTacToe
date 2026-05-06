@@ -1,10 +1,26 @@
+name1=document.querySelector("#player1")
+name2=document.querySelector("#player2")
+startBtn=document.querySelector("#start")
+infoDivPres=true
+let turnName=document.createElement("p")
+let validate=function(){
+    if (name1.value.trim() != "" && name2.value.trim() != ""){
+        startBtn.disabled=false
+    }
+    else {startBtn.disable=true}
+}
+name1.addEventListener("input", validate)
+name2.addEventListener("input", validate)
+
+
+
 let gameBoard=document.createElement("div")
 pick=document.createElement("p")
-document.querySelector("#start").addEventListener("click", () =>{
+startBtn.addEventListener("click", () =>{
     if (gameBoard.isConnected){
         gameBoard.remove()
     }
-    pick.textContent="Pick a marker"
+    pick.textContent="Pick a marker, player 1"
     markDiv=document.createElement("div")
     mark1=document.createElement("button")
     mark2=document.createElement("button")
@@ -17,6 +33,14 @@ document.querySelector("#start").addEventListener("click", () =>{
         pick.remove()
         document.querySelector("#markers").remove()
     }
+    if (infoDivPres==true){
+        document.querySelector("#info").remove()
+        infoDivPres=false
+    }
+    if (turnName.isConnected){
+        turnName.remove()
+    }
+    startBtn.style.marginBottom="0px"
     document.querySelector("#main").append(pick, markDiv)
     markDiv.append(mark1, mark2)
     gameStart()
@@ -35,21 +59,34 @@ const gameStart=function() {
         gameBoard=document.createElement("div")
         gameBoard.classList.add("gameBoard")
         document.querySelector("#main").appendChild(gameBoard)
+        if (Btns[i].id=="X"){
+            player[0]=true
+            player[1]=false
+        }
+        else{
+            player[0]=false
+            player[1]=true
+        }
         for (let j =0;j<=8;j++){
             let block=document.createElement("div")
             block.classList.add("block")
             block.addEventListener("click", () => {
+                if (win==true){
+                    return
+                }
                 marker=document.createElement("p")
                 if (player[0]==true){marker.textContent="X"}
                 else {marker.textContent="O"}
                 marker.style.margin="0px"
-                marker.style.fontSize="13vw"
+                marker.style.fontSize="11vw"
                 block.appendChild(marker)
                 gamePlay(player,squares[squares.indexOf(j+1)])
 
             }, {once:true})
             gameBoard.appendChild(block)
         }
+        turnName.textContent=`Your turn, ${name1.value}`
+        document.querySelector("#main").appendChild(turnName)
         document.querySelector("#markers").remove()
         pick.remove()
     })
@@ -58,6 +95,7 @@ const gameStart=function() {
 let gamePlay=function(player,blockNumber) {
     turns+=1
     if (player[0]==true){
+        turnName.textContent=`Your turn, ${name2.value}`
         player1.push(blockNumber)
         squares.splice(squares.indexOf(blockNumber),1)
         winOrDraw(player1, 1)
@@ -65,18 +103,19 @@ let gamePlay=function(player,blockNumber) {
         player[1]=true
     }
     else {
+        turnName.textContent=`Your turn, ${name1.value}`
         player2.push(blockNumber)
         squares.splice(squares.indexOf(blockNumber),1)
         winOrDraw(player2, 2)
         player[0]=true
         player[1]=false
     }
-    console.log(player1,player2)
     if (win==true){
-        alert(`Player ${player.indexOf(false)+1} wins!`)
+        let pickWinner=[name1.value, name2.value]
+        turnName.textContent=`${pickWinner[player.indexOf(false)]} wins!`
     }
     else if (turns==9){
-        alert("It's a draw!")
+        turnName.textContent="It's a draw!"
     }
 }
 

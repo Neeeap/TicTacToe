@@ -13,16 +13,35 @@ p{
 .gameBoard{
     display: flex;
     flex-wrap: wrap;
-    width: 50vw;
+    width: 42vw;
     aspect-ratio: 1;
     margin:auto;
 }
 .block{
-    width: 16.5vw;
+    width: 14vw;
     aspect-ratio: 1;
     box-sizing: border-box;
     border: 2px solid black;
 }
 .block:hover{
     cursor: pointer;
+}
+#info{
+    display:flex;
+    justify-content: space-evenly;
+    overflow-wrap: wrap;
+    flex-wrap: wrap;
+}
+input{
+    border-radius: 10px;
+}
+#one, #two{
+    display: flex;
+    flex-direction: column;
+}
+#start{
+    display:block;
+    margin:auto;
+    margin-bottom: 30vh;
+    width:30vw;
 }
